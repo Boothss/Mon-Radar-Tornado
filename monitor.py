@@ -300,4 +300,7 @@ if __name__ == "__main__":
     else:
         print("[OK] Aucune nouvelle alerte — pas d'email envoyé")
 
+    # Toujours écrire le fichier mémoire : le cache GitHub Actions le
+    # restaure au passage suivant, ce qui évite les e-mails en double.
+    save_seen(seen_ids)
     print("[VORTEX] Scan terminé")
