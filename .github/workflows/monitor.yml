@@ -12,6 +12,14 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
+      - name: Restore seen alerts memory
+        uses: actions/cache/restore@v4
+        with:
+          path: seen_alerts.json
+          key: seen-alerts-${{ github.run_id }}
+          restore-keys: |
+            seen-alerts-
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -26,3 +34,10 @@ jobs:
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
         run: python monitor.py
+
+      - name: Save seen alerts memory
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: seen_alerts.json
+          key: seen-alerts-${{ github.run_id }}
