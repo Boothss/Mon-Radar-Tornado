@@ -524,11 +524,18 @@ def build_map(features, show_events, tornado_positions, trajectories, spc_groups
         zoom_start=4,
         tiles=None,
     )
+    # Fond sombre Esri (gratuit, sans clé API) : CARTO exige désormais une clé.
     folium.TileLayer(
-        tiles="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-        attr='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        attr='Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community',
         name="Dark Matter",
-        max_zoom=19,
+        max_zoom=16,
+    ).add_to(m)
+    folium.TileLayer(
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+        attr='Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community',
+        name="Dark Matter labels",
+        max_zoom=16,
     ).add_to(m)
 
     m.get_root().html.add_child(folium.Element("""
